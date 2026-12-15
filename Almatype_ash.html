@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Almatype: ten small moments, one pattern</title>
+<meta name="claude:search" content="Almatype is a scenario-based Big Five personality quiz told as two tiny stories, a Monday and a weekend away, with ten quick choices. You get a four-letter code, a type name, a famous echo and five trait bars. Peach and plum sticker-style design with small animated cartoon scenes. A prototype.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#1B0B3A;--card:#2E1560;--ink:#FFEFFC;--mute:#CDB5F2;--plum:#FF6AD5;--sun:#8C52FF;--opt:#3B1C7A;--edge:#C774E8;--trk:#4A2590;--btn:#FF6AD5;--btnt:#1B0B3A;--bar:#FF6AD5;--pop:#00D1FF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B0B3A;--card:#2E1560;--ink:#FFEFFC;--mute:#CDB5F2;--plum:#FF6AD5;--sun:#8C52FF;--opt:#3B1C7A;--edge:#C774E8;--trk:#4A2590;--btn:#FF6AD5;--btnt:#1B0B3A;--bar:#FF6AD5;--pop:#00D1FF}}
+:root[data-theme="dark"]{--bg:#1B0B3A;--card:#2E1560;--ink:#FFEFFC;--mute:#CDB5F2;--plum:#FF6AD5;--sun:#8C52FF;--opt:#3B1C7A;--edge:#C774E8;--trk:#4A2590;--btn:#FF6AD5;--btnt:#1B0B3A;--bar:#FF6AD5;--pop:#00D1FF}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;line-height:1.5;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,.brand,.tile b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
+.screen{animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--ink);font:inherit;font-weight:700;padding:8px 10px 8px 0;cursor:pointer}
+.back[hidden]{display:none}
+.count{font-weight:700;color:var(--mute)}
+.prog{display:flex;gap:14px;margin:2px 0 4px}
+.seg{flex:1;display:flex;gap:4px}
+.seg i{flex:1;height:9px;border-radius:5px;background:var(--trk)}
+.seg i.done{background:var(--plum)}
+.seg i.now{background:var(--sun);box-shadow:0 0 0 2px var(--edge)}
+.segl{display:flex;gap:14px;font-size:.8rem;color:var(--mute);margin-bottom:14px}
+.segl span{flex:1}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:26px;padding:14px 14px 18px;box-shadow:6px 6px 0 var(--pop)}
+.stage{border:3px solid var(--edge);border-radius:18px;overflow:hidden;background:#4B2399;line-height:0}
+.stage svg{display:block;width:100%;height:auto}
+.when{margin:4px 6px 2px;font-weight:800;color:var(--plum)}
+:root[data-theme="dark"] .when{color:var(--bar)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .when{color:var(--bar)}}
+.q{font-size:clamp(1.3rem,5.4vw,1.6rem);line-height:1.28;margin:0 6px 16px;text-align:left}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;min-height:56px;text-align:left;padding:14px 16px;background:var(--opt);color:var(--ink);border:2.5px solid var(--edge);border-radius:16px;font:inherit;font-weight:700;line-height:1.35;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s,opacity .2s}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--pop)}
+.opt:active{transform:translate(1px,1px);box-shadow:none}
+.opt:focus-visible,.go:focus-visible,.back:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.opt.picked{background:var(--sun);color:#FFFFFF;box-shadow:3px 3px 0 var(--pop)}
+.opt.fade{opacity:.35}
+.hint{display:none;text-align:center;color:var(--mute);font-size:.85rem;margin:14px 0 0}
+@media (hover:hover){.hint{display:block}}
+.go{display:inline-block;background:var(--btn);color:var(--btnt);border:3px solid var(--edge);border-radius:999px;padding:13px 28px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:4px 4px 0 var(--pop);transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pop)}
+.go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pop)}
+.alt{background:var(--card);color:var(--ink)}
+.hero{text-align:center;padding-top:10px}
+.hero .stage{margin:0 auto 22px;max-width:340px;box-shadow:6px 6px 0 var(--pop)}
+.brand{font-size:clamp(3rem,15vw,4.6rem);line-height:1;letter-spacing:-.01em}
+.lede{font-size:1.2rem;font-weight:700;margin:12px auto 22px;max-width:22em}
+.note{color:var(--mute);font-size:.88rem;margin:16px auto 0;max-width:34em}
+.hero .note{text-align:center}
+.eyebrow{font-weight:800;color:var(--mute);margin:6px 0 4px}
+.rt{font-size:clamp(2rem,9vw,2.9rem);line-height:1.05;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 6px}
+.tile{background:var(--opt);border:3px solid var(--edge);border-radius:18px;padding:10px 4px 8px;text-align:center;box-shadow:3px 3px 0 var(--pop);animation:pop .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--n)*.15s)}
+.tile b{display:block;font-size:2.3rem;line-height:1.1}
+.tile span{display:block;font-size:.74rem;font-weight:800;color:var(--mute);line-height:1.2;padding:0 2px}
+.tile.mode{background:var(--sun);color:#FFFFFF}
+.tile.mode span{color:#FFFFFF}
+@keyframes pop{from{opacity:0;transform:scale(.55) rotate(-8deg)}}
+.later{animation:in .5s .95s backwards}
+.blurb{font-size:1.15rem;font-weight:700;margin:18px 0}
+.sec{margin:14px 0;padding:16px;background:var(--card);border:3px solid var(--edge);border-radius:20px}
+.sec h2{font-size:1.1rem;margin:0 0 4px}
+.sec p{margin:0}
+.sec .small{color:var(--mute);font-size:.84rem;margin-top:6px}
+.row{margin:14px 0 0}
+.row b{display:flex;justify-content:space-between;gap:8px}
+.row small{display:block;color:var(--mute)}
+.trk{position:relative;height:14px;border-radius:7px;background:var(--trk);margin-top:6px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:7px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 4px}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.tw{animation:tw 1.4s ease-in-out infinite alternate}
+.walk{animation:walk 3s ease-in-out infinite alternate}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.roll{animation:roll 1.2s linear infinite}
+.tilt{transform-box:fill-box;transform-origin:center;animation:tilt 1.8s ease-in-out infinite alternate}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+@keyframes walk{to{transform:translateX(22px)}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes roll{to{transform:translateX(-40px)}}
+@keyframes tilt{to{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.brand,.rt{text-shadow:0 0 14px rgba(255,106,213,.7)}
+.card,.tile,.sec{box-shadow:6px 6px 0 var(--pop),0 0 22px rgba(0,209,255,.25)}
+.go{box-shadow:4px 4px 0 var(--pop),0 0 16px rgba(255,106,213,.5)}
+.opt.picked{box-shadow:3px 3px 0 var(--pop),0 0 14px rgba(140,82,255,.8)}
+.seg i.now{background:#00D1FF}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var P="#4B2399",W="#FFFFFF",C="#FF6AD5";
+function face(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><ellipse rx="22" ry="21" fill="'+W+'"/><circle cx="-7" cy="-2" r="2" fill="'+P+'"/><circle cx="7" cy="-2" r="2" fill="'+P+'"/><path d="M-5 7 Q0 11 5 7" fill="none" stroke="'+P+'" stroke-width="2" stroke-linecap="round"/></g>'}
+function A(s){return s.replace(/@P/g,P).replace(/@W/g,W).replace(/@C/g,C)}
+var BG='<rect width="240" height="160" rx="14" fill="@P"/>';
+var ART=[
+A(BG+'<circle cx="196" cy="34" r="14" fill="@C"/><g class="tw" fill="@C"><circle cx="30" cy="30" r="2.5"/><circle cx="70" cy="48" r="2"/><circle cx="150" cy="24" r="2.5"/></g><rect x="40" y="108" width="160" height="36" rx="8" fill="@C"/><g class="bob">'+face(100,100)+'</g><g class="bob"><ellipse cx="150" cy="58" rx="30" ry="18" fill="@W"/><circle cx="124" cy="82" r="5" fill="@W"/><circle cx="116" cy="92" r="3" fill="@W"/></g>'),
+A(BG+'<rect x="24" y="22" width="64" height="56" rx="6" fill="@W"/><rect x="24" y="22" width="64" height="14" rx="6" fill="@C"/><circle cx="76" cy="58" r="9" fill="none" stroke="@P" stroke-width="3"/><g class="bob">'+face(150,72)+'</g><rect x="20" y="108" width="200" height="12" rx="4" fill="@C"/><rect x="118" y="92" width="52" height="16" rx="3" fill="@W"/><rect x="40" y="120" width="8" height="26" fill="@C"/><rect x="192" y="120" width="8" height="26" fill="@C"/>'),
+A(BG+'<rect x="0" y="128" width="240" height="32" fill="@C"/><g class="walk">'+face(52,102)+'</g><g class="bob">'+face(188,102)+'</g>'),
+A(BG+'<rect x="20" y="20" width="130" height="70" rx="8" fill="@W"/><g class="roll" fill="@P"><rect x="30" y="64" width="22" height="5" rx="2"/><rect x="70" y="64" width="22" height="5" rx="2"/><rect x="110" y="64" width="22" height="5" rx="2"/><rect x="150" y="64" width="22" height="5" rx="2"/></g><rect x="150" y="20" width="76" height="70" fill="@P"/><rect x="170" y="10" width="6" height="140" fill="@C"/><rect x="120" y="104" width="100" height="40" rx="10" fill="@C"/><g class="bob">'+face(96,104)+'</g><g class="bob">'+face(196,84,.6)+'</g>'),
+'<rect width="240" height="160" rx="14" fill="#12062B"/><rect x="30" y="112" width="180" height="34" rx="8" fill="'+P+'"/><g class="bob">'+face(80,104)+'</g><g class="pulse"><rect x="140" y="84" width="34" height="56" rx="6" fill="'+C+'"/><rect x="145" y="90" width="24" height="40" rx="3" fill="'+W+'"/><path d="M122 70 l-8-8 M157 62 v-12 M192 70 l8-8" stroke="'+C+'" stroke-width="3" stroke-linecap="round"/></g>',
+A(BG+'<g class="bob">'+face(64,92)+'</g><rect x="96" y="98" width="112" height="44" rx="8" fill="@C"/><rect x="106" y="86" width="30" height="16" rx="3" fill="@W"/><rect x="144" y="82" width="26" height="20" rx="3" fill="@P" stroke="@W" stroke-width="2"/><rect x="178" y="90" width="22" height="12" rx="3" fill="@W"/>'),
+A(BG+'<rect x="0" y="130" width="240" height="30" fill="@C"/><path d="M130 130 V70 Q165 30 200 70 V130 Z" fill="@C"/><path d="M152 130 V92 Q165 74 178 92 V130 Z" fill="@P"/><g class="tw" fill="@W"><circle cx="120" cy="40" r="3"/><circle cx="208" cy="36" r="3"/></g><g class="walk">'+face(56,104)+'</g>'),
+A(BG+'<rect x="22" y="22" width="40" height="30" rx="4" fill="@C"/><rect x="76" y="22" width="40" height="30" rx="4" fill="@W"/><g class="bob">'+face(40,112,.9)+face(150,108,.85)+face(196,108,.85)+'</g><g class="tw"><rect x="134" y="62" width="30" height="18" rx="8" fill="@W"/><rect x="180" y="62" width="30" height="18" rx="8" fill="@C"/></g>'),
+A(BG+'<g class="bob">'+face(48,112,.8)+face(120,112,.8)+face(192,112,.8)+'</g><g class="tw" fill="@W"><circle cx="48" cy="66" r="10"/><rect x="110" y="56" width="20" height="20" rx="4"/><path d="M192 56 l10 18 h-20z"/></g>'),
+A(BG+'<rect x="0" y="130" width="240" height="30" fill="@C"/><g class="tilt">'+face(110,98)+'</g><rect x="152" y="86" width="40" height="30" rx="5" fill="@C"/><circle cx="172" cy="101" r="9" fill="@P"/><g class="tw" fill="@W"><circle cx="30" cy="40" r="3"/><circle cx="206" cy="50" r="3"/></g>')];
+var Q=[
+["6:50 AM","You wake up as your alarm cuts off a really good dream.",["Keep imagining how the dream could continue.","Go back over the dream in your head and linger on what happened.","Think “that was nice” and move on.","Get up and start your day."],"Openness","Fantasy"],
+["11:00 AM","A task is due Thursday. It is Monday.",["Start now and work on it a little each day.","Start tomorrow and keep at it.","Wait until it feels urgent, then rush.","Start Wednesday night, somehow."],"Conscientiousness","Self-Discipline"],
+["4:30 PM","Someone you know a little, but aren’t close to, is walking toward you.",["Walk over and ask how they have been.","Smile and say a quick hello.","Nod and keep walking.","Pretend not to see them and walk on."],"Extraversion","Warmth"],
+["6:15 PM","You’re on a train heading home. At the next stop, a kid gets on alone and stands nearby. There are no free seats. He’s just standing there, holding on to the rail.",["Offer your seat right away.","Wait a minute, then offer your seat.","Think about offering, but stay seated.","Stay seated. You’re too tired."],"Agreeableness","Altruism"],
+["10:40 PM","You messaged someone this afternoon about an opportunity you care about. It’s 10:40 PM and there’s no reply yet.",["Lie awake thinking about everything that could go wrong.","Re-read your message to check how it sounded.","Check your phone once more before going to sleep.","Put your phone down and sleep."],"Neuroticism","Anxiety"],
+["Friday night","You’re leaving for a weekend trip tomorrow and need to pack.",["Make a list and pack everything tonight.","Pack the essentials now and the rest tomorrow.","Throw a few things in and hope you have everything.","Wait until the last minute and pack whatever you can."],"Conscientiousness","Order"],
+["Saturday morning","You’re exploring a new place and come across an unfamiliar attraction.",["Walk straight in to see what it is.","Read about it first, then go in.","Add it to your plans and come back if there’s time.","Stick to the places you already planned to visit."],"Openness","Actions"],
+["Saturday afternoon","You’re at an exhibition about something you actually care about. A group nearby is talking about it, and one of them turns to you and asks what you think.",["Jump in and stay with them.","Answer, chat for a bit, then carry on by yourself.","Give a short answer and keep moving.","Smile, say you’re just browsing, and move on."],"Extraversion","Gregariousness"],
+["Sunday morning","You trip while taking a photo, right in front of a group of tourists.",["Feel your face burn and avoid looking at anyone.","Laugh it off, but keep replaying it.","Feel awkward for a second, then move on.","Laugh and carry on."],"Neuroticism","Self-Consciousness"],
+["Sunday evening","You’re meeting a friend for dinner. You haven’t had a proper meal all weekend, and they suggest a place you’re not excited about.",["Go along with their pick.","Say you’d hoped for somewhere else, but let them decide.","Suggest another place and see if they’ll switch.","Say you’d like to choose tonight."],"Agreeableness","Compliance"]
+];
+ART.splice(8,0,ART.pop());
+var DOM=["Openness","Conscientiousness","Extraversion","Agreeableness","Neuroticism"];
+var STORIES=["Monday","The Weekend"];
+var app=document.getElementById("app"),i=0,got=[],seen2=false,busy=false;
+var CHEV='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function stage(n,label){return '<div class="stage"><svg viewBox="0 0 240 160" '+(label?'role="img" aria-label="'+label+'"':'aria-hidden="true"')+'>'+ART[n]+'</svg></div>'}
+function seg(){var h="";for(var s=0;s<2;s++){h+='<div class="seg">';for(var k=s*5;k<s*5+5;k++)h+='<i class="'+(k<i?"done":k===i?"now":"")+'"></i>';h+="</div>"}
+return '<div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="'+(i+1)+'">'+h+'</div><div class="segl"><span>'+STORIES[0]+'</span><span>'+STORIES[1]+'</span></div>'}
+function start(){i=0;got=[];seen2=false;busy=false;
+app.innerHTML='<div class="screen hero">'+stage(0)+'<h1 class="brand">Almatype</h1><p class="lede">Ten small moments. One pattern that’s yours.</p><button class="go" id="s">Start the first story</button><p class="note">Two tiny stories, about three minutes. Pick what you’d actually do, not the answer that sounds best. A fun Big Five prototype, not a clinical test.</p></div>';
+document.getElementById("s").onclick=show}
+function intro2(){seen2=true;
+app.innerHTML='<div class="screen hero">'+stage(5)+'<p class="eyebrow">Story 2 of 2</p><h1 class="brand" style="font-size:clamp(2.2rem,11vw,3.2rem)">The Weekend</h1><p class="lede">Same you. Somewhere new.</p><button class="go" id="n">Begin</button></div>';
+document.getElementById("n").onclick=show}
+function show(){if(i===5&&!seen2)return intro2();busy=false;
+var q=Q[i],o=q[2].map(function(t,n){return{t:t,s:4-n}});shuffle(o);
+var h="";o.forEach(function(x){h+='<button class="opt" data-s="'+x.s+'">'+esc(x.t)+'</button>'});
+app.innerHTML='<div class="screen"><div class="top"><button class="back" id="b"'+(i?"":" hidden")+'>'+CHEV+'Back</button><span class="count">'+(i+1)+' of 10</span></div>'+seg()+'<div class="card"><p class="when">'+esc(q[0])+'</p><h1 class="q">'+esc(q[1])+'</h1>'+stage(i,"Scene illustration")+'<div class="opts" style="margin-top:16px">'+h+'</div></div><p class="hint">Tip: press 1 to 4 to choose</p></div>';
+document.getElementById("b").onclick=function(){if(i>0&&!busy){i--;got.pop();show()}};
+app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(b)}})}
+function pick(b){if(busy)return;busy=true;
+app.querySelectorAll(".opt").forEach(function(x){x.classList.add(x===b?"picked":"fade")});
+var s=+b.dataset.s;setTimeout(function(){got.push(s);i++;i<10?show():result()},320)}
+document.addEventListener("keydown",function(e){if(busy||e.metaKey||e.ctrlKey||e.altKey)return;var n=+e.key;if(n>=1&&n<=4){var o=app.querySelectorAll(".opt");if(o[n-1])pick(o[n-1])}});
+function lvl(m){return m<1.75?"Low":m<2.5?"Lower-middle":m<3.25?"Upper-middle":"High"}
+function result(){var r="",sum=[],avg={};
+DOM.forEach(function(d){var s=[],f=[];Q.forEach(function(q,n){if(q[3]===d){s.push(got[n]);f.push(q[4])}});
+var m=(s[0]+s[1])/2;avg[d]=m;var pct=Math.round((m-1)/3*100);sum.push(d+" "+pct+"%");
+r+='<div class="row"><b>'+d+'<span>'+pct+'%</span></b><small>'+f.join(" + ")+'</small><div class="trk"><div class="fill" style="width:'+Math.max(4,pct)+'%"></div></div></div>'});
+var EI=avg["Extraversion"]>2.5?"E":"I",OP=avg["Openness"]>2.5?"O":"P",MF=avg["Conscientiousness"]>2.5?"M":"F";
+var A=avg["Agreeableness"]>2.5,S=avg["Neuroticism"]<=2.5;
+var four=A?(S?"H":"S"):(S?"R":"D"),fam=EI+OP+MF,code=fam+four;
+var mnames={H:"Harmonious",S:"Sensitive",R:"Resolute",D:"Direct"};
+var lnames={E:"Extraverted",I:"Introverted",O:"Open",P:"Practical",M:"Methodical",F:"Flexible",H:"Harmonious",S:"Sensitive",R:"Resolute",D:"Direct"};
+var mdesc={H:"Warm, cooperative, steady. You keep the peace and stay calm, though you may avoid conflict.",S:"Warm, cooperative, emotionally reactive. You care deeply and feel pressure strongly, and other people’s moods can stay with you.",R:"Independent, steady, direct. You are comfortable with disagreement and calm under pressure, though you may seem detached.",D:"Independent, reactive, blunt. You say what you think and feel things strongly, and pressure can make you clash."};
+var ID={"EOMH": ["Benjamin Franklin", "The Civic Builder", "Expressive, organised visionary who brings people together around practical ideas."], "EOMS": ["Maya Angelou", "The Lyrical Builder", "Passionate, structured leader who feels deeply and turns feeling into form."], "EOMR": ["Theodore Roosevelt", "The Bold Builder", "Energetic trailblazer who leads calmly and decisively under pressure."], "EOMD": ["Napoleon Bonaparte", "The Relentless Builder", "High-energy, candid strategist who pushes ambitious plans forward fast."], "EOFH": ["Walt Disney", "The Joyful Spark", "Spontaneous, warm dreamer who turns imagination into shared delight."], "EOFS": ["Freddie Mercury", "The Radiant Spark", "Expressive, empathetic free spirit who feels life and people vividly."], "EOFR": ["Amelia Earhart", "The Fearless Spark", "Adaptable adventurer who moves toward the unknown without drama."], "EOFD": ["Muhammad Ali", "The Provocative Spark", "Bold, unfiltered maverick who challenges conventions in real time."], "EPMH": ["Dwight D. Eisenhower", "The Steady Operator", "Outgoing organiser who keeps teams supported, aligned, and on schedule."], "EPMS": ["Mother Teresa", "The Caring Operator", "Dedicated coordinator who notices every detail and every human need."], "EPMR": ["Margaret Thatcher", "The Iron Operator", "Decisive executor who takes charge calmly in real-world crises."], "EPMD": ["Steve Jobs", "The Ruthless Operator", "Direct, results-obsessed leader who thrives on structure and speed."], "EPFH": ["Oprah Winfrey", "The Warm Connector", "Easygoing host who makes people feel instantly at home."], "EPFS": ["Princess Diana", "The Empathic Connector", "Big-hearted companion who adapts quickly to people’s moods."], "EPFR": ["Ernest Hemingway", "The Blunt Connector", "Action-ready pragmatist who stays cool in chaotic rooms."], "EPFD": ["Winston Churchill", "The Combative Connector", "Fast-moving, blunt troubleshooter who tackles urgent problems head-on."], "IOMH": ["Leonardo da Vinci", "The Harmonious Architect", "Quiet, thoughtful creator who blends invention with steady empathy."], "IOMS": ["Vincent van Gogh", "The Tortured Architect", "Deeply observant, organised artist with a rich, intense inner world."], "IOMR": ["Isaac Newton", "The Resolute Architect", "Independent, systematic thinker who turns complex ideas into reality calmly."], "IOMD": ["Nikola Tesla", "The Absolute Architect", "Focused, uncompromising inventor who holds high standards behind the scenes."], "IOFH": ["Albert Einstein", "The Playful Dreamer", "Gentle, imaginative thinker who flows quietly with curiosity and care."], "IOFS": ["Sylvia Plath", "The Haunted Dreamer", "Poetic, deeply attuned observer who absorbs subtle emotions and ideas."], "IOFR": ["Jane Goodall", "The Patient Dreamer", "Independent, cool-headed wanderer who explores ideas on their own terms."], "IOFD": ["Friedrich Nietzsche", "The Hammer Dreamer", "Intense, unconventional thinker who questions norms with fierce honesty."], "IPMH": ["Florence Nightingale", "The Devoted Specialist", "Quiet, dependable anchor who creates calm order and loyal support."], "IPMS": ["Charles Darwin", "The Careful Specialist", "Conscientious, deeply caring planner who prepares carefully for every risk."], "IPMR": ["Marie Curie", "The Relentless Specialist", "Stoic, precision-focused researcher who solves problems with steady logic."], "IPMD": ["Ludwig van Beethoven", "The Demanding Specialist", "Disciplined, candid perfectionist who values excellence over small talk."], "IPFH": ["Mahatma Gandhi", "The Gentle Observer", "Calm, accommodating listener who brings peaceful, low-ego presence."], "IPFS": ["Anne Frank", "The Tender Observer", "Observant empath who notices unspoken feelings right away."], "IPFR": ["Rosa Parks", "The Quiet Observer", "Grounded, self-reliant realist who rarely gets rattled by surprises."], "IPFD": ["George Orwell", "The Sharp Observer", "Skeptical observer who spots flaws fast and values autonomy."]};
+var id=ID[code],tiles="";
+code.split("").forEach(function(l,n){tiles+='<div class="tile'+(n===3?" mode":"")+'" style="--n:'+n+'"><b>'+l+'</b><span>'+lnames[l]+'</span></div>'});
+app.innerHTML='<div class="screen"><p class="eyebrow">Your Almatype</p><h1 class="rt">'+esc(id[1])+'</h1><div class="tiles" aria-label="Your code '+code+'">'+tiles+'</div>'+
+'<div class="later"><p class="blurb">'+esc(id[2])+'</p>'+
+'<div class="sec"><h2>A famous echo: '+esc(id[0])+'</h2></div>'+
+'<div class="sec"><h2>Your five traits</h2>'+r+'<p class="small">Each trait is a spectrum and rests on just two of your choices, so treat this as a rough sketch, not a score. A shorter bar just means a different style, not less of you. Neither end is better or worse.</p></div>'+
+'<div class="acts"><button class="go" id="c">'+(navigator.share?"Share my result":"Copy my result")+'</button><button class="go alt" id="p">Play again</button></div><p class="note" id="m" aria-live="polite"></p><p class="note">Your code is a playful pattern, not a diagnosis.</p></div></div>';
+document.getElementById("p").onclick=start;
+document.getElementById("c").onclick=function(){var t="My Almatype: "+id[1]+" ("+code+"). "+sum.join(", "),m=document.getElementById("m");
+if(navigator.share){navigator.share({title:"My Almatype",text:t}).catch(function(){})}
+else{try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copied."},function(){m.textContent=t})}catch(e){m.textContent=t}}}}
+start();
+</script>
+</body>
+</html>
